@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TikTok Authorization</title>
+</head>
+<body>
+  <h1>Авторизация TikTok</h1>
+  <p id="status">Получение кода авторизации…</p>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("code");
+    const error = params.get("error");
+    const status = document.getElementById("status");
+
+    if (error) {
+      status.textContent =
+        "Ошибка авторизации: " +
+        (params.get("error_description") || error);
+    } else if (code) {
+      status.textContent =
+        "Авторизация выполнена. Вернитесь в Telegram-бота.";
+    } else {
+      status.textContent = "Код авторизации не найден.";
+    }
+  </script>
+</body>
+</html>
