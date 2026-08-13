@@ -1,29 +1,31 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TikTok Authorization</title>
+  <meta name="description" content="ClipBridge TikTok authorization callback.">
+  <title>Authorization — ClipBridge</title>
+  <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
-  <h1>Авторизация TikTok</h1>
-  <p id="status">Получение кода авторизации…</p>
-
+  <header><nav><a class="brand" href="../">ClipBridge</a><div class="links"><a href="../terms/">Terms</a><a href="../privacy/">Privacy</a></div></nav></header>
+  <main>
+    <h1>TikTok authorization</h1>
+    <p id="status">Checking the authorization response…</p>
+    <div class="notice">After authorization, return to the ClipBridge Telegram bot.</div>
+  </main>
+  <footer>© 2026 ClipBridge</footer>
   <script>
     const params = new URLSearchParams(window.location.search);
     const code = params.get("code");
     const error = params.get("error");
     const status = document.getElementById("status");
-
     if (error) {
-      status.textContent =
-        "Ошибка авторизации: " +
-        (params.get("error_description") || error);
+      status.textContent = "Authorization error: " + (params.get("error_description") || error);
     } else if (code) {
-      status.textContent =
-        "Авторизация выполнена. Вернитесь в Telegram-бота.";
+      status.textContent = "Authorization completed. Return to the ClipBridge Telegram bot.";
     } else {
-      status.textContent = "Код авторизации не найден.";
+      status.textContent = "No authorization code was provided.";
     }
   </script>
 </body>
